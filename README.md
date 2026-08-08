@@ -67,7 +67,7 @@ Every prompt is editable in the settings, with a **Restore Default** button for 
 * ✂️ **Chunk size** — controls how many messages are processed in each extraction pass.
 * ✏️ **Full editing** — rename, edit, re-summarize, open, or delete any arc.
 * 🎯 **Anchors** — each arc keeps a fingerprint of its original messages so it can find the correct location even after earlier messages are removed.
-* 🔑 **API** — use your own OpenAI-compatible endpoint, borrow the API settings from Tavern RPG Engine, or connect a local backend such as LM Studio or KoboldCpp.
+* 🔑 **API** — use your own OpenAI-compatible endpoint, borrow the API settings from Tavern RPG Engine.
 
 ## 💡 Tips
 
