@@ -12,6 +12,11 @@ Automatic summarizers decide when to compress them. Deleting messages loses thei
 
 Tavern Doors lets you decide which finished scenes, conversations, or entire story arcs should become memory.
 
+<img width="494" height="477" alt="Screenshot_18" src="https://github.com/user-attachments/assets/7e45b900-5da5-4948-a28a-578e7401668a" />
+<img width="1081" height="498" alt="Screenshot_17" src="https://github.com/user-attachments/assets/5e300f13-71ae-4f90-ae8b-a95327cff60e" />
+
+
+
 ## ✨ What it does
 
 * 🖱️ **You choose the scene.** Click the door icon on a message to mark it. Shift-click selects the whole stretch between two messages, or mark a specific number of recent messages at once.
