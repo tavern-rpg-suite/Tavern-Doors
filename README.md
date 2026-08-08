@@ -4,6 +4,8 @@ A SillyTavern extension that lets you select any part of your roleplay, fold it 
 
 Nothing is deleted. Nothing is summarized automatically. **You choose what closes and when.**
 
+**Version 1.2.0**
+
 ## 🤔 The problem
 
 Long roleplays eventually fill the context with old scenes that still matter, but no longer need to be kept word-for-word.
