@@ -1,0 +1,135 @@
+/* ============================================================
+   TAVERN DOORS
+   ============================================================ */
+
+/* ---- a message marked for an arc, not yet built ---- */
+#chat .mes.doors-marked {
+    position: relative;
+    background: linear-gradient(90deg, rgba(255, 176, 66, .10), rgba(255, 176, 66, .02) 60%, transparent);
+    box-shadow: inset 3px 0 0 rgba(255, 176, 66, .85);
+    transition: background .25s ease, box-shadow .25s ease;
+}
+
+/* ---- a message that belongs to an arc ---- */
+#chat .mes.doors-in-arc {
+    box-shadow: inset 3px 0 0 rgba(139, 92, 246, .55);
+    transition: opacity .35s ease, max-height .45s ease, box-shadow .25s ease;
+}
+
+/* closed but shown: dimmed, so you can read it and still see it is out of play */
+#chat .mes.doors-faded {
+    opacity: .38;
+    filter: saturate(.55);
+}
+#chat .mes.doors-faded:hover { opacity: .75; filter: none; }
+
+/* closed and folded away — display:none, because a zero-height element in the
+   chat still leaves the surrounding margins behind and reads as a hole */
+#chat .mes.doors-folded { display: none !important; }
+
+/* ---- the door button on each message ---- */
+.doors-mark-btn { opacity: .45; transition: opacity .2s, color .2s, transform .2s; }
+.doors-mark-btn:hover { opacity: 1; transform: translateY(-1px); }
+.doors-mark-btn.doors-on { opacity: 1; color: #ffb042; text-shadow: 0 0 8px rgba(255, 176, 66, .6); }
+
+/* ============================================================
+   THE DIVIDER — what stands in the chat where an arc begins
+   ============================================================ */
+.doors-divider {
+    margin: 10px 0;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, rgba(139, 92, 246, .10), rgba(139, 92, 246, .03));
+    border: 1px solid rgba(139, 92, 246, .30);
+    border-left: 3px solid rgba(139, 92, 246, .8);
+    animation: doors-in .35s ease-out;
+}
+.doors-divider.doors-div-closed {
+    border-left-color: #ffb042;
+    background: linear-gradient(180deg, rgba(255, 176, 66, .10), rgba(255, 176, 66, .02));
+    border-color: rgba(255, 176, 66, .28);
+}
+.doors-divider.doors-div-busy { opacity: .7; }
+
+@keyframes doors-in {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: none; }
+}
+
+.doors-div-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap;
+}
+.doors-div-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.doors-div-title > i { color: #ffb042; }
+.doors-title-text { font-weight: 700; font-size: .96rem; color: #e8ecf7; }
+.doors-div-meta { font-size: .72rem; color: #8b93ad; letter-spacing: .02em; }
+.doors-div-actions { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.doors-progress { font-size: .72rem; color: #ffb042; min-width: 0; }
+
+.doors-btn {
+    font-size: .76rem; padding: 4px 9px; border-radius: 6px; cursor: pointer;
+    color: #ccd6f6; background: rgba(139, 92, 246, .16);
+    border: 1px solid rgba(139, 92, 246, .40);
+    transition: background .18s, color .18s, border-color .18s;
+}
+.doors-btn:hover { background: rgba(139, 92, 246, .34); color: #fff; }
+.doors-btn.doors-primary {
+    background: linear-gradient(180deg, #8b5cf6, #6d3fd4); border-color: #a77bff; color: #fff; font-weight: 600;
+}
+.doors-btn.doors-danger { background: rgba(233, 69, 96, .16); border-color: rgba(233, 69, 96, .5); color: #ffb8c2; }
+.doors-btn.doors-danger:hover { background: rgba(233, 69, 96, .34); color: #fff; }
+
+.doors-sum {
+    margin-top: 10px; padding-top: 10px;
+    border-top: 1px dotted rgba(255, 255, 255, .10);
+    font-size: .84rem; line-height: 1.55; color: #b6bfd6;
+    white-space: pre-wrap; max-height: 340px; overflow-y: auto;
+}
+.doors-sum.doors-empty { font-style: italic; color: #7b849e; }
+
+.doors-edit { margin-top: 10px; display: flex; flex-direction: column; gap: 7px; }
+.doors-edit textarea {
+    width: 100%; resize: vertical; font-family: inherit; font-size: .84rem; line-height: 1.5;
+    color: #e8ecf7; background: rgba(0, 0, 0, .28);
+    border: 1px solid rgba(139, 92, 246, .35); border-radius: 7px; padding: 8px 10px;
+}
+.doors-edit-title { font-weight: 600; }
+.doors-edit-actions { display: flex; gap: 6px; }
+
+/* ============================================================
+   THE PANEL — inside the settings drawer
+   ============================================================ */
+.doors-panel-title {
+    font-weight: 700; color: #e8ecf7; margin: 4px 0 8px;
+    display: flex; align-items: center; gap: 8px;
+}
+.doors-panel-title i { color: #ffb042; }
+.doors-body { padding: 0; }
+.doors-marks { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 10px; }
+.doors-hint { font-size: .78rem; color: #7b849e; line-height: 1.45; margin: 4px 0; }
+.doors-warn {
+    font-size: .8rem; color: #ffd79a; line-height: 1.45; margin: 6px 0;
+    padding: 7px 10px; border-radius: 6px;
+    background: rgba(255, 176, 66, .10); border-left: 3px solid #ffb042;
+}
+.doors-list { display: flex; flex-direction: column; gap: 6px; }
+.doors-item {
+    display: flex; align-items: center; gap: 9px;
+    padding: 8px 10px; border-radius: 7px;
+    background: rgba(255, 255, 255, .03);
+    border: 1px solid rgba(139, 92, 246, .22);
+}
+.doors-item > i { color: #8b93ad; }
+.doors-item.closed > i { color: #ffb042; }
+.doors-item-title { flex: 1 1 auto; font-size: .88rem; color: #ccd6f6; min-width: 0; }
+.doors-item-meta { font-size: .72rem; color: #7b849e; }
+
+@media (max-width: 620px) {
+    .doors-div-actions { width: 100%; justify-content: flex-start; }
+    .doors-sum { max-height: 240px; }
+}
+
+/* ---- bulk marking ---- */
+.doors-tail { display: flex; align-items: center; gap: 6px; font-size: .8rem; color: #a8b2d1; }
+.doors-tail input { width: 64px; }

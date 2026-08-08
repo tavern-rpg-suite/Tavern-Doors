@@ -1,0 +1,10 @@
+{
+    "display_name": "Tavern Doors",
+    "loading_order": 112,
+    "js": "index.js",
+    "css": "style.css",
+    "author": "Arkana8",
+    "version": "1.2.0",
+    "homePage": "https://github.com/tavern-rpg-suite/Tavern-Doors",
+    "generate_interceptor": "TavernDoors_intercept"
+}
