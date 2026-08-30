@@ -1,5 +1,9 @@
 # 🚪 Tavern Doors
 
+<p>
+<img width="1376" height="768" alt="h3rimmh3rimmh3ri" src="https://github.com/user-attachments/assets/0a3c2ef9-c7ae-46cd-b84b-626088331161" />
+</p>
+
 A SillyTavern extension that lets you select any part of your roleplay, fold it into a compact factual summary, and keep that summary exactly where the original messages were.
 
 Nothing is deleted. Nothing is summarized automatically. **You choose what closes and when.**
