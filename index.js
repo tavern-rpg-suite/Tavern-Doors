@@ -570,7 +570,7 @@ async function buildAndClose(arc) {
     renderAll();
     try {
         arc.summary = await summarizeArc(arc, (i, n) => {
-            const el = document.querySelector(`.doors-divider[data-arc="${arc.id}"] .doors-progress`);
+            const el = document.querySelector(`.doors-divider[data-arc="${esc(arc.id)}"] .doors-progress`);
             if (el) el.textContent = t('chunk_of', { i, n });
             const p = document.querySelector('#doors-panel .doors-progress');
             if (p) p.textContent = t('chunk_of', { i, n });
@@ -733,7 +733,7 @@ function renderDividers() {
         if (!host) return;                       // that stretch is not on screen right now
         live.add(arc.id);
 
-        let div = document.querySelector(`.doors-divider[data-arc="${arc.id}"]`);
+        let div = document.querySelector(`.doors-divider[data-arc="${esc(arc.id)}"]`);
         if (!div) {
             div = document.createElement('div');
             div.className = 'doors-divider';
@@ -795,7 +795,7 @@ function panelHtml() {
             <div class="doors-list">
                 ${arcs.length ? arcs.map((a, n) => {
                 const idx = arcIndexes(a, getContext().chat || []);
-                return `<div class="doors-item${a.closed ? ' closed' : ''}" data-arc="${a.id}">
+                return `<div class="doors-item${a.closed ? ' closed' : ''}" data-arc="${esc(a.id)}">
                         <i class="fa-solid ${a.closed ? 'fa-door-closed' : 'fa-door-open'}"></i>
                         <span class="doors-item-title">${esc(a.title)}</span>
                         <span class="doors-item-meta">${esc(t('arc_of', { n: idx.length }))}</span>
