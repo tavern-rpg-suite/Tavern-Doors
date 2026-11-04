@@ -97,7 +97,7 @@ const I18N = {
     en: {
         btn: 'Doors', title: 'Doors — story arcs',
         set_title: 'Doors (arc summaries)',
-        set_enable: 'Enable module', set_lang: 'Language:',
+        set_enable: 'Enable module', set_lang: 'Language:', sec_api: 'Connection', sec_sum: 'Summaries', sec_place: 'Place in the prompt', sec_view: 'Look', src_phone: 'the Phone', src_diary: 'the Diary', src_map: 'the Map', src_dungeons: 'the Rabbit Hole',
         set_url: 'URL', set_key: 'API Key', set_model: 'Model',
         hint_keys: 'Leave empty and the key is taken from Tavern RPG Engine / Phone / Diary / Map.',
         note_borrow: 'Empty — the key is taken from {src}. Fill in both key and model to use your own.',
@@ -144,7 +144,7 @@ const I18N = {
     ru: {
         btn: 'Двери', title: 'Двери — арки истории',
         set_title: 'Двери (суммирование арок)',
-        set_enable: 'Включить модуль', set_lang: 'Язык:',
+        set_enable: 'Включить модуль', set_lang: 'Язык:', sec_api: 'Подключение', sec_sum: 'Саммари', sec_place: 'Место в промпте', sec_view: 'Вид', src_phone: 'Телефона', src_diary: 'Дневника', src_map: 'Карты', src_dungeons: 'Кроличьей норы',
         set_url: 'URL', set_key: 'API-ключ', set_model: 'Модель',
         hint_keys: 'Пусто — возьмётся ключ из Tavern RPG Engine / Телефона / Дневника / Карты.',
         note_borrow: 'Пусто — ключ берётся из {src}. Заполни ключ и модель, чтобы использовать свои.',
@@ -856,56 +856,51 @@ function settingsHtml() {
             <b><i class="fa-solid fa-door-open"></i> ${esc(t('set_title'))}</b>
             <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
         </div>
-        <div class="inline-drawer-content" style="display:none; padding-top:10px;">
-            <label class="checkbox_label"><input type="checkbox" id="doors-enabled"> ${esc(t('set_enable'))}</label>
-            <div class="flex-container alignitemscenter flexgap5 margin-b-10 margin-t-10">
-                <label>${esc(t('set_lang'))}</label>
-                <select id="doors-lang" class="text_pole" style="width:auto;">
+        <div class="inline-drawer-content" style="display:none; padding-top:6px;">
+            <div class="doors-top">
+                <label class="checkbox_label"><input type="checkbox" id="doors-enabled"> <span>${esc(t('set_enable'))}</span></label>
+                <select id="doors-lang" class="text_pole" title="${esc(t('set_lang'))}" aria-label="${esc(t('set_lang'))}">
                     <option value="en">English</option><option value="ru">Русский</option>
                 </select>
             </div>
-            <hr class="sysHR">
-            <div id="doors-nokey-warn" class="doors-warn">${esc(t('warn_nokey'))}</div>
-            <div id="doors-borrow" class="doors-hint"><span></span></div>
-            <input type="text" id="doors-base" class="text_pole" placeholder="${esc(t('set_url'))}">
-            <input type="password" id="doors-key" class="text_pole margin-t-10" placeholder="${esc(t('set_key'))}">
-            <input type="text" id="doors-model" class="text_pole margin-t-10" placeholder="${esc(t('set_model'))}">
-            <div class="doors-hint">${esc(t('hint_keys'))}</div>
-            <hr class="sysHR">
-            <div class="flex-container alignitemscenter flexgap5 margin-b-10">
-                <label>${esc(t('set_chunk'))}</label>
-                <input type="number" id="doors-chunk" class="text_pole" min="4" max="40" style="width:60px;">
+            <div class="doors-sub">
+                <div class="doors-subhead">🔌 ${esc(t('sec_api'))}</div>
+                <div id="doors-nokey-warn" class="doors-warn">${esc(t('warn_nokey'))}</div>
+                <div id="doors-borrow" class="doors-hint"><span></span></div>
+                <input type="text" id="doors-base" class="text_pole" placeholder="${esc(t('set_url'))}" aria-label="${esc(t('set_url'))}">
+                <input type="password" id="doors-key" class="text_pole" placeholder="${esc(t('set_key'))}" aria-label="${esc(t('set_key'))}">
+                <input type="text" id="doors-model" class="text_pole" placeholder="${esc(t('set_model'))}" aria-label="${esc(t('set_model'))}">
+                <div class="doors-hint">${esc(t('hint_keys'))}</div>
             </div>
-            <div class="doors-hint">${esc(t('hint_chunk'))}</div>
-            <div class="flex-container alignitemscenter flexgap5 margin-b-10 margin-t-10">
-                <label>${esc(t('set_tokens'))}</label>
-                <input type="number" id="doors-tokens" class="text_pole" min="300" max="8000" step="100" style="width:80px;">
+            <div class="doors-sub">
+                <div class="doors-subhead">📜 ${esc(t('sec_sum'))}</div>
+                <div class="doors-srow"><label for="doors-chunk">${esc(t('set_chunk').replace(/[:：]\s*$/, ''))}</label><input type="number" id="doors-chunk" class="text_pole" min="4" max="40"></div>
+                <div class="doors-hint">${esc(t('hint_chunk'))}</div>
+                <div class="doors-srow"><label for="doors-tokens">${esc(t('set_tokens').replace(/[:：]\s*$/, ''))}</label><input type="number" id="doors-tokens" class="text_pole" min="300" max="8000" step="100"></div>
+                <div class="doors-srow"><label for="doors-words">${esc(t('set_words').replace(/[:：]\s*$/, ''))}</label><input type="number" id="doors-words" class="text_pole" min="60" max="1200" step="20"></div>
+                <div class="doors-srow"><label for="doors-outlang">${esc(t('set_outlang').replace(/[:：]\s*$/, ''))}</label>
+                    <select id="doors-outlang" class="text_pole">
+                        <option value="auto">${esc(t('lang_auto'))}</option>
+                        <option value="ru">Русский</option><option value="en">English</option>
+                    </select></div>
             </div>
-            <div class="flex-container alignitemscenter flexgap5 margin-b-10">
-                <label>${esc(t('set_depth_cap'))}</label>
-                <input type="number" id="doors-maxdepth" class="text_pole" min="0" max="200" style="width:70px;">
+            <div class="doors-sub">
+                <div class="doors-subhead">🧱 ${esc(t('sec_place'))}</div>
+                <label class="checkbox_label"><input type="checkbox" id="doors-interceptor"> <span>${esc(t('set_interceptor'))}</span></label>
+                <div class="doors-hint">${esc(t('hint_interceptor'))}</div>
+                <div class="doors-srow"><label for="doors-maxdepth">${esc(t('set_depth_cap').replace(/[:：]\s*$/, ''))}</label><input type="number" id="doors-maxdepth" class="text_pole" min="0" max="200"></div>
+                <div class="doors-hint">${esc(t('hint_depth_cap'))}</div>
             </div>
-            <div class="doors-hint">${esc(t('hint_depth_cap'))}</div>
-            <div class="flex-container alignitemscenter flexgap5 margin-b-10">
-                <label>${esc(t('set_words'))}</label>
-                <input type="number" id="doors-words" class="text_pole" min="60" max="1200" step="20" style="width:70px;">
+            <div class="doors-sub">
+                <div class="doors-subhead">👁️ ${esc(t('sec_view'))}</div>
+                <label class="checkbox_label"><input type="checkbox" id="doors-collapse"> <span>${esc(t('set_collapse'))}</span></label>
+                <label class="checkbox_label"><input type="checkbox" id="doors-fade"> <span>${esc(t('set_fade'))}</span></label>
+                <label class="checkbox_label"><input type="checkbox" id="doors-debug"> <span>${esc(t('set_debug'))}</span></label>
             </div>
-            <div class="flex-container alignitemscenter flexgap5 margin-b-10">
-                <label>${esc(t('set_outlang'))}</label>
-                <select id="doors-outlang" class="text_pole" style="width:auto;">
-                    <option value="auto">${esc(t('lang_auto'))}</option>
-                    <option value="ru">Русский</option><option value="en">English</option>
-                </select>
+            <div class="doors-sub doors-sub-panel">
+                <div class="doors-panel-title"><i class="fa-solid fa-door-open"></i> ${esc(t('title'))}</div>
+                <div id="doors-panel"></div>
             </div>
-            <hr class="sysHR">
-            <label class="checkbox_label"><input type="checkbox" id="doors-interceptor"> ${esc(t('set_interceptor'))}</label>
-            <div class="doors-hint">${esc(t('hint_interceptor'))}</div>
-            <label class="checkbox_label"><input type="checkbox" id="doors-collapse"> ${esc(t('set_collapse'))}</label>
-            <label class="checkbox_label"><input type="checkbox" id="doors-fade"> ${esc(t('set_fade'))}</label>
-            <label class="checkbox_label"><input type="checkbox" id="doors-debug"> ${esc(t('set_debug'))}</label>
-            <hr class="sysHR">
-            <div class="doors-panel-title"><i class="fa-solid fa-door-open"></i> ${esc(t('title'))}</div>
-            <div id="doors-panel"></div>
         </div>
     </div>
 </div>`;
@@ -931,7 +926,8 @@ function setupUI() {
         $(this).val(settings[key]); saveSettings();
     });
 
-    const SRC = { tavern_rpg_engine: 'Tavern RPG Engine', rpg_phone: 'Телефон', rpg_diary: 'Дневник', rpg_map: 'Карта', rpg_map_engine: 'Карта', rpg_dungeons: 'Кроличья нора' };
+    // the source's name in the screen's own language (it was always Russian, on the English screen too)
+    const SRC = { tavern_rpg_engine: 'Tavern RPG Engine', rpg_phone: t('src_phone'), rpg_diary: t('src_diary'), rpg_map: t('src_map'), rpg_map_engine: t('src_map'), rpg_dungeons: t('src_dungeons') };
     const refreshKey = () => {
         const from = borrowedFrom();
         $('#doors-nokey-warn').toggle(!hasKey());

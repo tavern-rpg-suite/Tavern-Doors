@@ -133,3 +133,18 @@
 /* ---- bulk marking ---- */
 .doors-tail { display: flex; align-items: center; gap: 6px; font-size: .8rem; color: #a8b2d1; }
 .doors-tail input { width: 64px; }
+
+/* ============================================================
+   SETTINGS — framed groups, the way RPG Vitals has them
+   ============================================================ */
+.doors-settings .doors-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 2px 0 6px; }
+.doors-settings .doors-top select { width: auto; margin: 0; }
+.doors-settings .doors-sub { margin: 8px 0; border: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, .15)); border-radius: 8px; padding: 8px 10px 10px; background: rgba(0, 0, 0, .12); }
+.doors-settings .doors-subhead { font-weight: 700; margin: 0 0 6px; opacity: .92; }
+.doors-settings .doors-sub > .text_pole[type="text"], .doors-settings .doors-sub > .text_pole[type="password"] { width: 100%; box-sizing: border-box; margin: 0 0 5px; }
+.doors-settings .doors-srow { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 3px 0; }
+.doors-settings .doors-srow label { flex: 1; min-width: 0; font-size: .9em; line-height: 1.25; opacity: .88; }
+.doors-settings .doors-srow input[type="number"] { flex: 0 0 64px; width: 64px; margin: 0; text-align: center; }
+.doors-settings .doors-srow > select { flex: 0 1 auto; width: auto; max-width: 55%; margin: 0; }
+.doors-settings .doors-sub .doors-hint { color: inherit; opacity: .7; font-size: .82em; line-height: 1.3; margin: 2px 0 4px; }
+.doors-settings .doors-sub-panel .doors-panel-title { margin-top: 0; }
