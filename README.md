@@ -1,7 +1,7 @@
 # 🚪 Tavern Doors
 
 <p>
-<img width="1672" height="941" alt="c847689c-4596-4f9d-a4ce-f65964dd220d" src="https://github.com/user-attachments/assets/e104fa07-4c23-496a-90ad-dc8eb1751832" />
+<img width="2720" height="1530" alt="Gemini_Generated_Image_445e81d9a4316ef5" src="https://github.com/user-attachments/assets/ed2b7fd5-0afd-4eb5-aa70-1c4ae160c4e1" />
 </p>
 
 A SillyTavern extension that lets you select any part of your roleplay, fold it into a compact factual summary, and keep that summary exactly where the original messages were.
